@@ -157,3 +157,9 @@ details p{margin-top:10px;font-size:.82rem;color:var(--muted);line-height:1.65}
 
 @media(max-width:420px){.grid3{grid-template-columns:1fr}.hero h1 .br{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(rgba(3,6,15,.65),rgba(3,6,15,.88)),
+    url("../assets/bg.jpg") center/cover no-repeat;
+}
