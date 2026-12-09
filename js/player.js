@@ -6,7 +6,7 @@
   "use strict";
 
   const PLAYLIST = [
-    { title: "Chill", artist: "UNKNOWN", src: "assets/music/lagu1.m4a" },
+    { title: "Chill", artist: "UNKNOWN", src: "assets/music.mp3" },
     // { title: "Lagu 2", artist: "Nama Artis", src: "assets/music/lagu2.mp3" },
   ];
 
