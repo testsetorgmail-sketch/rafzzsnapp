@@ -12,7 +12,8 @@ body{
 a{color:inherit;text-decoration:none}
 h1,h2,h3{letter-spacing:-.03em}
 
-/* background orbs */
+/* background orbs & stars */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
 .o1{width:380px;height:380px;background:#1555ff;top:-120px;left:-100px;opacity:.55}
 .o2{width:320px;height:320px;background:#00a6ff;bottom:-100px;right:-90px;opacity:.4}
@@ -156,4 +157,3 @@ details p{margin-top:10px;font-size:.82rem;color:var(--muted);line-height:1.65}
 
 @media(max-width:420px){.grid3{grid-template-columns:1fr}.hero h1 .br{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-          
