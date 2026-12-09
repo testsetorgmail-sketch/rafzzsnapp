@@ -6,7 +6,7 @@
   "use strict";
 
   const PLAYLIST = [
-    { title: "Chill", artist: "UNKNOWN", src: "assets/music.mp3" },
+    { title: "Lagu 1", artist: "RafzSnap", src: "assets/music/lagu1.mp3" },
     // { title: "Lagu 2", artist: "Nama Artis", src: "assets/music/lagu2.mp3" },
   ];
 
@@ -19,7 +19,7 @@
   .rzp-glass{background:rgba(255,255,255,.07);border:1px solid rgba(120,170,255,.28);
     backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
     box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
-  .rzp-fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+  .rzp-fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;animation:rzfab .55s cubic-bezier(.34,1.56,.64,1)}
   .rzp-fab:hover{background:rgba(47,123,255,.25)}
   .rzp-disc{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;
     background:conic-gradient(from 40deg,#2f7bff,#38c8ff,#0a2a6e,#2f7bff);box-shadow:0 0 14px rgba(47,123,255,.6)}
@@ -27,9 +27,13 @@
   .rzp.playing .rzp-disc{animation:rzspin 3.5s linear infinite}
   @keyframes rzspin{to{transform:rotate(360deg)}}
   .rzp-panel{display:none;width:min(320px,calc(100vw - 32px));border-radius:26px;padding:14px 16px 16px}
-  .rzp.open .rzp-panel{display:block;animation:rzpop .25s ease}
+  .rzp-panel{transform-origin:bottom left}
+  .rzp.open .rzp-panel{display:block;animation:rzin .6s cubic-bezier(.34,1.56,.64,1) both}
+  .rzp.closing .rzp-panel{animation:rzout .38s ease-in both}
   .rzp.open .rzp-fab{display:none}
-  @keyframes rzpop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes rzin{0%{opacity:0;transform:translateY(28px) scale(.4)}55%{opacity:1;transform:translateY(-6px) scale(1.06)}78%{transform:translateY(2px) scale(.98)}100%{opacity:1;transform:none}}
+  @keyframes rzout{0%{opacity:1;transform:none}25%{transform:translateY(-4px) scale(1.05)}100%{opacity:0;transform:translateY(24px) scale(.3)}}
+  @keyframes rzfab{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.18);opacity:1}80%{transform:scale(.94)}100%{transform:none}}
   .rzp-top{display:flex;align-items:center;gap:12px}
   .rzp-top .rzp-disc{width:42px;height:42px}
   .rzp-top .rzp-disc::after{width:12px;height:12px}
@@ -171,7 +175,21 @@
   $("rzNext").addEventListener("click", () => next(false));
   $("rzPrev").addEventListener("click", prev);
   $("rzOpen").addEventListener("click", () => { root.classList.add("open"); elPlay.focus({ preventScroll: true }); });
-  $("rzMin").addEventListener("click", () => { root.classList.remove("open"); $("rzOpen").focus({ preventScroll: true }); });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const panel = root.querySelector(".rzp-panel");
+  function finishClose() {
+    if (!root.classList.contains("closing") && !root.classList.contains("open")) return;
+    root.classList.remove("open", "closing");
+    $("rzOpen").focus({ preventScroll: true });
+  }
+  function closePanel() {
+    if (!root.classList.contains("open") || root.classList.contains("closing")) return;
+    if (reduce) return finishClose();
+    root.classList.add("closing");
+    setTimeout(finishClose, 450); // cadangan bila animationend tidak terpicu
+  }
+  panel.addEventListener("animationend", (e) => { if (e.animationName === "rzout") finishClose(); });
+  $("rzMin").addEventListener("click", closePanel);
 
   if ("mediaSession" in navigator) {
     navigator.mediaSession.setActionHandler("play", play);
@@ -182,4 +200,3 @@
 
   load(0);
 })();
-      
