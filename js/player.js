@@ -6,8 +6,8 @@
   "use strict";
 
   const PLAYLIST = [
-    { title: "Lagu 1", artist: "RafzSnap", src: "assets/music.mp3" },
-    // { title: "Lagu 2", artist: "Nama Artis", src: "assets/music/lagu2.mp3" },
+    { title: "TENANG", artist: "GATAU", src: "assets/music.mp3" },
+    // { title: "Marshmello ft. Khalid – Silence", artist: "Marshmello", src: "assets/music2.mp3" },
   ];
 
   /* ---------- style ---------- */
