@@ -262,3 +262,186 @@ main,
         padding: 14px;
     }
 }
+/* =====================================
+   RAFZSNAP PREMIUM MUSIC PLAYER
+===================================== */
+
+.music-player {
+    position: fixed;
+    z-index: 45;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 28px);
+    max-width: 480px;
+    min-height: 78px;
+    padding: 11px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(5, 12, 29, .88);
+    border: 1px solid rgba(70, 150, 255, .3);
+    box-shadow: 0 15px 50px rgba(0,0,0,.5),
+                0 0 25px rgba(47,123,255,.12);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.music-cover {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#1555ff,#38c8ff);
+}
+
+.music-disc {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.music-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-title {
+    font-size: 12px;
+    font-weight: 700;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.music-artist {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.music-progress {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.music-progress input {
+    min-width: 0;
+    padding: 0;
+    height: 3px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.music-controls button,
+.music-more {
+    background: none;
+    border: 0;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 5px;
+}
+
+.music-controls .music-play {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,var(--blue),var(--cyan));
+    color: white;
+}
+
+.music-more {
+    font-size: 20px;
+}
+
+.music-playlist {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    border-radius: 18px;
+    background: rgba(5,12,29,.96);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(25px);
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.music-playlist.open {
+    display: block;
+    animation: pop .25s ease;
+}
+
+.playlist-heading {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.music-item {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 11px;
+    margin-bottom: 5px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: rgba(255,255,255,.04);
+    color: white;
+    text-align: left;
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.music-item.active {
+    background: rgba(47,123,255,.2);
+    border-color: var(--line);
+    color: var(--cyan);
+}
+
+.music-player.playing .music-disc {
+    animation: musicRotate 4s linear infinite;
+}
+
+@keyframes musicRotate {
+    to { transform: rotate(360deg); }
+}
+
+@media(max-width:380px) {
+    .music-player {
+        gap: 6px;
+        padding: 9px;
+    }
+
+    .music-cover {
+        width: 40px;
+        height: 40px;
+    }
+
+    .music-controls {
+        gap: 1px;
+    }
+
+    .music-controls button {
+        font-size: 12px;
+        padding: 4px;
+    }
+
+    .music-more {
+        font-size: 17px;
+    }
+}
