@@ -1,146 +1,247 @@
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html><html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RafzSnap — Download Video TikTok Tanpa Watermark</title>
-<meta name="description" content="RafzSnap: simpan video TikTok tanpa watermark dalam MP4, MP4 HD, dan MP3. Gratis, tanpa daftar.">
-<meta name="theme-color" content="#03060f">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>RafzSnap — Download Video TikTok Tanpa Watermark</title><meta name="description" content="RafzSnap: simpan video TikTok tanpa watermark dalam MP4, MP4 HD, dan MP3. Gratis, tanpa daftar.">
+<meta name="theme-color" content="#03060f"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-<canvas id="stars" aria-hidden="true"></canvas>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+</head><body><div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div><canvas id="stars" aria-hidden="true"></canvas>
 
-<header class="nav-wrap">
-  <nav class="nav glass">
-    <a href="#home" class="brand">Rafz<span>Snap</span></a>
-    <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="links">
-      <i></i><i></i><i></i>
-    </button>
-    <div class="links" id="links">
-      <a href="#home">Beranda</a>
-      <a href="#fitur">Fitur</a>
-      <a href="#format">Format</a>
-      <a href="#cara">Cara pakai</a>
-      <a href="#riwayat">Riwayat</a>
-      <a href="#faq">FAQ</a>
-    </div>
-  </nav>
-</header>
+<!-- NAVIGATION --><header class="nav-wrap">
+<nav class="nav glass"><a href="#home" class="brand">Rafz<span>Snap</span></a>
 
-<main>
-  <!-- HERO + DOWNLOADER -->
-  <section class="hero" id="home">
-    <img class="banner" src="assets/banner.png" alt="Banner RafzSnap" width="1200" height="400" onerror="var l=['assets/banner.jpg','assets/banner.jpeg','assets/banner.svg'],n=+this.dataset.i||0;if(n<l.length){this.dataset.i=n+1;this.src=l[n]}else{this.onerror=null}">
-    <h1>Simpan video TikTok <br class="br">tanpa watermark</h1>
-    <p class="sub">Tempel link, pilih MP4, MP4 HD, atau MP3. Gratis, tanpa daftar, langsung dari browser.</p>
+<button class="burger" id="burger" type="button"
+aria-label="Buka menu"
+aria-expanded="false"
+aria-controls="links">
+<i></i><i></i><i></i>
+</button>
 
-    <div class="glass card dl-card">
-      <div class="row">
-        <input id="url" type="url" inputmode="url" placeholder="Tempel link TikTok di sini" autocomplete="off" aria-label="Link TikTok">
-        <button class="btn ghost" id="pasteBtn" type="button">Tempel</button>
-      </div>
-      <button class="btn primary" id="go" type="button">Download</button>
-      <div class="msg" id="msg" role="alert"></div>
+<div class="links" id="links">
+<a href="#home">Beranda</a>
+<a href="#fitur">Fitur</a>
+<a href="#format">Format</a>
+<a href="#cara">Cara pakai</a>
+<a href="#riwayat">Riwayat</a>
+<a href="#faq">FAQ</a>
+</div></nav>
+</header><main><!-- HERO + DOWNLOADER --><section class="hero" id="home"><img
+class="banner"
+src="assets/banner.png"
+alt="Banner RafzSnap"
+width="1200"
+height="400"
+onerror="var l=['assets/banner.jpg','assets/banner.jpeg','assets/banner.svg'],n=+this.dataset.i||0;if(n<l.length){this.dataset.i=n+1;this.src=l[n]}else{this.onerror=null}"
 
-      <div class="glass result" id="result">
-        <img class="thumb" id="thumb" alt="Thumbnail video" referrerpolicy="no-referrer">
-        <p class="vtitle" id="title"></p>
-        <div class="dls" id="dls"></div>
-      </div>
-    </div>
+«»
 
-    <ul class="chips">
-      <li>Tanpa watermark</li><li>HD tersedia</li><li>Ekspor MP3</li><li>Tanpa daftar</li>
-    </ul>
-  </section>
+<h1>
+Simpan video TikTok
+<br class="br">
+tanpa watermark
+</h1><p class="sub">
+Tempel link, pilih MP4, MP4 HD, atau MP3.
+Gratis, tanpa daftar, langsung dari browser.
+</p><div class="glass card dl-card"><div class="row"><input
+id="url"
+type="url"
+inputmode="url"
+placeholder="Tempel link TikTok di sini"
+autocomplete="off"
+aria-label="Link TikTok"
 
-  <!-- FITUR -->
-  <section class="sec" id="fitur">
-    <h2>Kenapa RafzSnap</h2>
-    <p class="lead">Dibuat untuk satu tugas: menyimpan video TikTok dengan cepat dan rapi.</p>
-    <div class="grid3">
-      <article class="glass fcard"><div class="ficon">WM</div><h3>Tanpa watermark</h3><p>Video tersimpan bersih tanpa logo dan ID TikTok di sudut layar.</p></article>
-      <article class="glass fcard"><div class="ficon">HD</div><h3>Kualitas HD</h3><p>Dapatkan versi resolusi lebih tinggi bila tersedia untuk video tersebut.</p></article>
-      <article class="glass fcard"><div class="ficon">MP3</div><h3>Ekspor audio</h3><p>Ambil musik atau suara saja untuk backsound dan koleksi lagu.</p></article>
-      <article class="glass fcard"><div class="ficon">⚡</div><h3>Proses cepat</h3><p>Cukup satu link. Hasil muncul dalam hitungan detik tanpa halaman iklan.</p></article>
-      <article class="glass fcard"><div class="ficon">📱</div><h3>Ramah ponsel</h3><p>Tampilan menyesuaikan layar HP, tablet, maupun desktop.</p></article>
-      <article class="glass fcard"><div class="ficon">🔒</div><h3>Tanpa akun</h3><p>Tidak perlu login. Riwayat hanya tersimpan di perangkatmu sendiri.</p></article>
-    </div>
-  </section>
+«»
 
-  <!-- FORMAT -->
-  <section class="sec" id="format">
-    <h2>Pilih format unduhan</h2>
-    <p class="lead">Satu link, tiga pilihan. Sesuaikan dengan kebutuhan dan kuota internetmu.</p>
-    <div class="stack">
-      <article class="glass frow"><div class="ficon">MP4</div><div><h3>Video MP4 tanpa watermark</h3><p>Video standar tanpa logo TikTok. Ukuran file lebih kecil, cocok untuk dibagikan lewat WhatsApp atau disimpan cepat.</p><span class="tag">Ringan · Cepat</span></div></article>
-      <article class="glass frow"><div class="ficon">HD</div><div><h3>Video MP4 HD tanpa watermark</h3><p>Versi kualitas lebih tinggi dari video yang sama. Pilih ini untuk diedit ulang, diunggah ke platform lain, atau ditonton di layar besar.</p><span class="tag">Kualitas terbaik · File lebih besar</span></div></article>
-      <article class="glass frow"><div class="ficon">MP3</div><div><h3>Ekspor audio MP3</h3><p>Ambil suara atau musik dari video saja, tanpa gambar. Berguna untuk backsound, nada dering, atau koleksi lagu.</p><span class="tag">Audio saja</span></div></article>
-    </div>
+<button class="btn ghost" id="pasteBtn" type="button">
+Tempel
+</button></div><button class="btn primary" id="go" type="button">
+Download
+</button><div class="msg" id="msg" role="alert"></div><div class="glass result" id="result"><img
+class="thumb"
+id="thumb"
+alt="Thumbnail video"
+referrerpolicy="no-referrer"
 
-    <div class="glass cmp">
-      <table>
-        <tr><th>Format</th><th>Isi</th><th>Ukuran</th><th>Cocok untuk</th></tr>
-        <tr><td>MP4</td><td>Video + suara</td><td>Kecil</td><td>Berbagi cepat</td></tr>
-        <tr><td>MP4 HD</td><td>Video + suara</td><td>Besar</td><td>Edit, arsip</td></tr>
-        <tr><td>MP3</td><td>Suara saja</td><td>Sangat kecil</td><td>Musik, backsound</td></tr>
-      </table>
-    </div>
-  </section>
+«»
 
-  <!-- CARA PAKAI -->
-  <section class="sec" id="cara">
-    <h2>Cara menggunakan</h2>
-    <div class="glass steps">
-      <div class="step"><div><b>Salin link video</b><span>Buka TikTok, ketuk Bagikan, lalu pilih Salin tautan.</span></div></div>
-      <div class="step"><div><b>Tempel di RafzSnap</b><span>Ketuk Tempel atau tempel manual di kolom, lalu tekan Download.</span></div></div>
-      <div class="step"><div><b>Pilih format</b><span>Ketuk MP4, MP4 HD, atau MP3. File tersimpan ke perangkatmu.</span></div></div>
-    </div>
-  </section>
+<p class="vtitle" id="title"></p><div class="dls" id="dls"></div></div>
+</div><ul class="chips">
+<li>Tanpa watermark</li>
+<li>HD tersedia</li>
+<li>Ekspor MP3</li>
+<li>Tanpa daftar</li>
+</ul></section><!-- FITUR --><section class="sec" id="fitur"><h2>Kenapa RafzSnap</h2><p class="lead">
+Dibuat untuk satu tugas: menyimpan video TikTok dengan cepat dan rapi.
+</p><div class="grid3"><article class="glass fcard">
+<div class="ficon">WM</div>
+<h3>Tanpa watermark</h3>
+<p>Video tersimpan bersih tanpa logo dan ID TikTok di sudut layar.</p>
+</article><article class="glass fcard">
+<div class="ficon">HD</div>
+<h3>Kualitas HD</h3>
+<p>Dapatkan versi resolusi lebih tinggi bila tersedia untuk video tersebut.</p>
+</article><article class="glass fcard">
+<div class="ficon">MP3</div>
+<h3>Ekspor audio</h3>
+<p>Ambil musik atau suara saja untuk backsound dan koleksi lagu.</p>
+</article><article class="glass fcard">
+<div class="ficon">⚡</div>
+<h3>Proses cepat</h3>
+<p>Cukup satu link. Hasil muncul dalam hitungan detik tanpa halaman iklan.</p>
+</article><article class="glass fcard">
+<div class="ficon">📱</div>
+<h3>Ramah ponsel</h3>
+<p>Tampilan menyesuaikan layar HP, tablet, maupun desktop.</p>
+</article><article class="glass fcard">
+<div class="ficon">🔒</div>
+<h3>Tanpa akun</h3>
+<p>Tidak perlu login. Riwayat hanya tersimpan di perangkatmu sendiri.</p>
+</article></div>
+</section><!-- FORMAT --><section class="sec" id="format"><h2>Pilih format unduhan</h2><p class="lead">
+Satu link, tiga pilihan. Sesuaikan dengan kebutuhan dan kuota internetmu.
+</p><div class="stack"><article class="glass frow">
+<div class="ficon">MP4</div>
+<div>
+<h3>Video MP4 tanpa watermark</h3>
+<p>Video standar tanpa logo TikTok. Ukuran file lebih kecil, cocok untuk dibagikan lewat WhatsApp atau disimpan cepat.</p>
+<span class="tag">Ringan · Cepat</span>
+</div>
+</article><article class="glass frow">
+<div class="ficon">HD</div>
+<div>
+<h3>Video MP4 HD tanpa watermark</h3>
+<p>Versi kualitas lebih tinggi dari video yang sama. Pilih ini untuk diedit ulang, diunggah ke platform lain, atau ditonton di layar besar.</p>
+<span class="tag">Kualitas terbaik · File lebih besar</span>
+</div>
+</article><article class="glass frow">
+<div class="ficon">MP3</div>
+<div>
+<h3>Ekspor audio MP3</h3>
+<p>Ambil suara atau musik dari video saja, tanpa gambar. Berguna untuk backsound, nada dering, atau koleksi lagu.</p>
+<span class="tag">Audio saja</span>
+</div>
+</article></div><div class="glass cmp"><table>
+<tr>
+<th>Format</th>
+<th>Isi</th>
+<th>Ukuran</th>
+<th>Cocok untuk</th>
+</tr><tr>
+<td>MP4</td>
+<td>Video + suara</td>
+<td>Kecil</td>
+<td>Berbagi cepat</td>
+</tr><tr>
+<td>MP4 HD</td>
+<td>Video + suara</td>
+<td>Besar</td>
+<td>Edit, arsip</td>
+</tr><tr>
+<td>MP3</td>
+<td>Suara saja</td>
+<td>Sangat kecil</td>
+<td>Musik, backsound</td>
+</tr>
+</table></div>
+</section><!-- CARA PAKAI --><section class="sec" id="cara"><h2>Cara menggunakan</h2><div class="glass steps"><div class="step">
+<div>
+<b>Salin link video</b>
+<span>Buka TikTok, ketuk Bagikan, lalu pilih Salin tautan.</span>
+</div>
+</div><div class="step">
+<div>
+<b>Tempel di RafzSnap</b>
+<span>Ketuk Tempel atau tempel manual di kolom, lalu tekan Download.</span>
+</div>
+</div><div class="step">
+<div>
+<b>Pilih format</b>
+<span>Ketuk MP4, MP4 HD, atau MP3. File tersimpan ke perangkatmu.</span>
+</div>
+</div></div>
+</section><!-- RIWAYAT --><section class="sec" id="riwayat"><div class="sec-head">
+<h2>Riwayat</h2>
+<button class="btn ghost sm" id="clearHist" type="button">
+Hapus semua
+</button>
+</div><p class="lead">
+Video yang pernah kamu proses. Tersimpan di browser ini saja.
+</p><div class="hist" id="hist"></div><p class="empty" id="histEmpty">
+Belum ada riwayat. Proses video pertamamu di atas.
+</p></section><!-- FAQ --><section class="sec" id="faq"><h2>Pertanyaan umum</h2><div class="glass faq"><details>
+<summary>Apakah gratis?</summary>
+<p>Ya, RafzSnap bisa dipakai tanpa daftar dan tanpa biaya.</p>
+</details><details>
+<summary>Link seperti apa yang didukung?</summary>
+<p>Link video TikTok, termasuk bentuk pendek seperti vt.tiktok.com dan vm.tiktok.com. Video dari akun privat tidak bisa diunduh.</p>
+</details><details>
+<summary>Kenapa tombol unduh membuka tab baru?</summary>
+<p>Beberapa browser memblokir unduhan langsung dari server lain. Di tab baru, tahan atau klik kanan videonya lalu pilih Simpan.</p>
+</details><details>
+<summary>Kenapa link gagal diproses?</summary>
+<p>Pastikan link benar dan videonya publik. Jika masih gagal, tunggu sebentar lalu coba lagi karena link unduhan punya masa berlaku.</p>
+</details><details>
+<summary>Di mana riwayat disimpan?</summary>
+<p>Hanya di browser perangkatmu (localStorage). Tidak dikirim ke server mana pun, dan bisa dihapus kapan saja.</p>
+</details><details>
+<summary>Soal hak cipta</summary>
+<p>Video tetap milik pembuatnya. Gunakan hanya untuk keperluan pribadi dan hargai karya kreator.</p>
+</details></div>
+</section></main><!-- FOOTER --><footer class="foot"><div class="brand">
+Rafz<span>Snap</span>
+</div><p>
+Powered by NexaDev API · © <span id="yr"></span> RafzSnap
+</p><p class="small">
+Tidak berafiliasi dengan TikTok atau ByteDance.
+</p></footer><!-- =================================
+     PREMIUM MUSIC PLAYER
+================================= --><div class="music-player glass" id="musicPlayer"><div class="music-cover">
+<div class="music-disc">♫</div>
+</div><div class="music-info"><div class="music-title" id="musicTitle">
+RafzSnap Music
+</div><div class="music-artist" id="musicArtist">
+Now Playing
+</div><div class="music-progress"><span id="musicCurrent">0:00</span>
 
-  <!-- RIWAYAT -->
-  <section class="sec" id="riwayat">
-    <div class="sec-head">
-      <h2>Riwayat</h2>
-      <button class="btn ghost sm" id="clearHist" type="button">Hapus semua</button>
-    </div>
-    <p class="lead">Video yang pernah kamu proses. Tersimpan di browser ini saja.</p>
-    <div class="hist" id="hist"></div>
-    <p class="empty" id="histEmpty">Belum ada riwayat. Proses video pertamamu di atas.</p>
-  </section>
+<input
+type="range"
+id="musicSeek"
+min="0"
+max="100"
+value="0"
+aria-label="Progress musik"
 
-  <!-- FAQ -->
-  <section class="sec" id="faq">
-    <h2>Pertanyaan umum</h2>
-    <div class="glass faq">
-      <details><summary>Apakah gratis?</summary><p>Ya, RafzSnap bisa dipakai tanpa daftar dan tanpa biaya.</p></details>
-      <details><summary>Link seperti apa yang didukung?</summary><p>Link video TikTok, termasuk bentuk pendek seperti vt.tiktok.com dan vm.tiktok.com. Video dari akun privat tidak bisa diunduh.</p></details>
-      <details><summary>Kenapa tombol unduh membuka tab baru?</summary><p>Beberapa browser memblokir unduhan langsung dari server lain. Di tab baru, tahan atau klik kanan videonya lalu pilih Simpan.</p></details>
-      <details><summary>Kenapa link gagal diproses?</summary><p>Pastikan link benar dan videonya publik. Jika masih gagal, tunggu sebentar lalu coba lagi karena link unduhan punya masa berlaku.</p></details>
-      <details><summary>Di mana riwayat disimpan?</summary><p>Hanya di browser perangkatmu (localStorage). Tidak dikirim ke server mana pun, dan bisa dihapus kapan saja.</p></details>
-      <details><summary>Soal hak cipta</summary><p>Video tetap milik pembuatnya. Gunakan hanya untuk keperluan pribadi dan hargai karya kreator.</p></details>
-    </div>
-  </section>
-</main>
+«»
 
-<footer class="foot">
-  <div class="brand">Rafz<span>Snap</span></div>
-  <p>Powered by NexaDev API · © <span id="yr"></span> RafzSnap</p>
-  <p class="small">Tidak berafiliasi dengan TikTok atau ByteDance.</p>
-</footer>
+<span id="musicDuration">0:00</span>
 
-<button class="totop glass" id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
-<div class="toast" id="toast" role="status"></div>
+</div>
+</div><div class="music-controls"><button id="musicPrev" type="button" aria-label="Lagu sebelumnya">
+⏮
+</button><button id="musicPlay" class="music-play" type="button" aria-label="Play">
+▶
+</button><button id="musicNext" type="button" aria-label="Lagu berikutnya">
+⏭
+</button></div><button
+id="musicPlaylist"
+class="music-more"
+type="button"
+aria-label="Buka playlist"
+aria-expanded="false"
 
-<script src="js/stars.js"></script>
-<script src="js/app.js"></script>
-<script src="js/player.js"></script>
-<script src="js/reveal.js"></script>
-</body>
+«»
+
+☷
+</button>
+
+<!-- PLAYLIST --><div class="music-playlist" id="musicPlaylistBox"><div class="playlist-heading">
+<span>My Playlist</span>
+<span>RAFZSNAP MUSIC</span>
+</div><div id="musicList"></div></div><audio id="musicAudio" preload="metadata"></audio>
+
+</div><!-- EXTRA BUTTONS --><button class="totop glass" id="toTop" type="button" aria-label="Kembali ke atas">
+↑
+</button><div class="toast" id="toast" role="status"></div><!-- JAVASCRIPT --><script src="js/stars.js"></script><script src="js/app.js"></script><script src="js/player.js"></script><script src="js/reveal.js"></script></body>
 </html>
