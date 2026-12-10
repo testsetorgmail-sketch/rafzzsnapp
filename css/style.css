@@ -167,3 +167,98 @@ details p{margin-top:10px;font-size:.82rem;color:var(--muted);line-height:1.65}
 
 @media(max-width:420px){.grid3{grid-template-columns:1fr}.hero h1 .br{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* =====================================
+   RAFZSNAP — MOBILE SIZE FIX
+===================================== */
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+main,
+.foot {
+    width: 100%;
+    max-width: 640px;
+    padding-left: 18px;
+    padding-right: 18px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nav-wrap {
+    width: 100%;
+}
+
+.nav {
+    width: 100%;
+}
+
+.banner {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+}
+
+.hero h1 {
+    font-size: clamp(26px, 6vw, 38px);
+    line-height: 1.15;
+}
+
+.sub {
+    font-size: 14px;
+}
+
+.dl-card {
+    width: 100%;
+    padding: 16px;
+}
+
+.fcard,
+.frow {
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    main,
+    .foot {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .hero {
+        padding-top: 30px;
+    }
+
+    .banner {
+        border-radius: 18px;
+        margin-bottom: 22px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .sec {
+        margin-top: 48px;
+    }
+
+    .grid3 {
+        grid-template-columns: 1fr;
+    }
+
+    .fcard {
+        padding: 16px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+}
